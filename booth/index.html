@@ -101,6 +101,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,38px);lin
   .cardbox .desc{min-height:0}
   .cardbox .go{margin-top:0;align-self:end}
   .cardbox a.go{align-self:start}
+  .cardbox>a.go:nth-child(5){align-self:end}
   .cardbox .qrrow{align-items:stretch}
   .cardbox .qr{align-self:flex-start}
   .cardbox .qrtext{display:flex;flex-direction:column;align-items:flex-start}
@@ -236,9 +237,8 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
       <div class="num"><b>03</b>인맥 관리</div>
       <h2>모바일 명함</h2>
       <p class="desc">미뤄둔 명함 번호 입력, 한 번 누르면 저장됩니다.</p>
-      <div class="preview"><div class="pv-card"><img src="photo.jpg" alt="이범례 대표 사진"><div><b>부찌대학 대표 이범례</b><br>고려대 정문 앞 부대찌개 전문점<br><span class="pill">연락처에 저장</span></div></div></div>
-      <button class="go" type="button" data-go="p-card">명함 크게 보기</button>
-      <p class="foot"><a class="link" href="/">card.buzzi.kr</a></p>
+      <div class="preview"><div class="pv-card"><img src="photo.jpg" alt="이범례 대표 사진"><div><b>부찌대학 대표 이범례</b><br>고려대 정문 앞 부대찌개 전문점</div></div></div>
+      <a class="go" href="/">연락처 저장</a>
     </article>
   </div>
   </div><!-- /home -->
