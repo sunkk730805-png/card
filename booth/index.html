@@ -149,13 +149,6 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   @keyframes tear{0%{transform:scale(1)}35%{transform:rotate(-8deg) scale(1.15)}70%{transform:rotate(6deg) scale(1.1)}100%{transform:none}}
   .tab,.go{transition:background .15s}
   .logo,.win img{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 80%}
-  .play .w{animation:drop .55s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.16s)}
-  .play .cards .cardbox{animation:spit 1s cubic-bezier(.3,.9,.4,1) both;transform-origin:50% 50%}
-  .play .cards .cardbox:nth-child(1){animation-delay:.9s}
-  .play .cards .cardbox:nth-child(2){animation-delay:1.55s}
-  .play .cards .cardbox:nth-child(3){animation-delay:2.2s}
-  @keyframes drop{0%{opacity:0;transform:translateY(-36px) rotate(-6deg)}100%{opacity:1;transform:none}}
-  @keyframes spit{0%{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(.04)}10%{opacity:1}62%{transform:translate(calc(var(--dx,0px)*.18),calc(var(--dy,0px)*.18 - 26px)) scale(1.04) rotate(2deg)}84%{transform:translate(0,6px) scale(.985)}100%{opacity:1;transform:none}}
   @keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-8px)}}
 }
 .peek{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;font-size:13px;text-align:center}
@@ -174,12 +167,23 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
 /* 출퇴근 체험 */
 .manual{background:#FFF1A8;border-left:6px solid var(--burgundy);border-radius:10px;padding:12px 16px;font-size:16px}
 .manual b{display:block;color:var(--burgundy);margin-bottom:2px}
-.names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.name{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 6px;font-weight:700;font-size:18px}
-.name small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
-.name.in{background:var(--yellow);border-color:#E0BD1F}
-.name.outd{background:#fff;border-color:var(--burgundy)}
-.name.outd small{color:var(--burgundy)}
+.kclock{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.kclock b{font-size:clamp(40px,9vw,56px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.kclock span{color:var(--muted);font-size:16px}
+.said{background:var(--burgundy);color:#fff;border-radius:14px;padding:14px 18px;font-size:20px;font-weight:700;text-align:center}
+.names{display:grid;grid-template-columns:1fr;gap:12px}
+.kcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.kcard .nm{font-size:24px;font-weight:700;line-height:1.2}
+.kcard .sh{color:var(--muted);font-size:15px}
+.kcard .st{font-weight:700;font-size:15px}
+.kcard .st.on{color:#2F6B4C}
+.kcard .st.done{color:var(--burgundy)}
+.kbtn{border:0;border-radius:14px;padding:16px;font-weight:700;font-size:21px;color:#fff;margin-top:8px;width:100%}
+.kbtn.in{background:#3F7A59}
+.kbtn.out{background:var(--burgundy)}
+.kbtn.pay{background:var(--yellow);color:var(--ink);font-size:18px}
+.kbtn:active{transform:translateY(1px)}
+@media (min-width:700px){.names{grid-template-columns:repeat(3,1fr)}}
 .week{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
 .week th,.week td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
 .week td:last-child,.week th:last-child{text-align:right}
@@ -205,7 +209,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     <div class="evwrap"><img class="pan" src="pan.png" alt=""><div class="event"><span>배민아카데미</span><img class="mark" src="academy-mark.png" alt="배민아카데미 로고 그림"><b>외식업 AI 세미나</b></div></div>
   </div>
 
-  <div class="view play" id="home">
+  <div class="view" id="home">
   <header class="head">
     <img class="logo" src="logo-color.png" alt="부찌대학 로고">
     <div>
@@ -265,7 +269,9 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     <button class="back" type="button" data-go="home">처음 화면으로</button>
     <h2>출퇴근·주급계산</h2>
     <div class="manual"><b>출근부 안내</b>휴게시간은 30분입니다. 꼭 챙겨서 쉬어 주세요. 바빠서 한 번에 못 쉬었다면 10분씩 나누어서라도 30분은 꼭 가져 주세요. 근무시간은 휴게 30분을 뺀 시간으로 계산합니다.</div>
-    <p class="desc" id="workGuide">오늘은 12월 2일 수요일입니다. 직원 이름을 눌러 출근을 찍어보세요.</p>
+    <div class="kclock"><b id="kTime">00:00</b><span>12월 2일 (수) · 부찌대학 체험 매장</span></div>
+    <p class="desc" id="workGuide">자기 이름의 출근 버튼을 눌러보세요.</p>
+    <p class="said" id="said" role="status" hidden></p>
     <div class="names" id="names"></div>
     <p class="note" id="workNote">직원 이름과 시급은 모두 가상입니다. 월~금 11시부터 4시까지 일하는 직원이고, 월·화 기록은 미리 넣어두었습니다.</p>
 
@@ -334,19 +340,6 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   /* ---------- 화면 넘기기 ---------- */
   var VIEWS=['home','p-draw','p-work','p-card'];
   function go(id){ VIEWS.forEach(function(v){ $(v).hidden = v!==id; }); window.scrollTo(0,0); }
-  /* 카드가 로고 호랑이 입에서 튀어나와 제자리로 가도록, 입 위치와의 거리를 잰다 */
-  function aimCards(){
-    var logo=document.querySelector('.head .logo'); if(!logo) return;
-    var lr=logo.getBoundingClientRect(), mx=lr.left+lr.width*0.5, my=lr.top+lr.height*0.40;
-    [].slice.call(document.querySelectorAll('#home .cardbox')).forEach(function(s){
-      s.style.animation='none';
-      var r=s.getBoundingClientRect();
-      s.style.setProperty('--dx',(mx-(r.left+r.width/2))+'px');
-      s.style.setProperty('--dy',(my-(r.top+r.height/2))+'px');
-      s.style.animation='';
-    });
-  }
-  function replay(){ var el=$('home'); el.classList.remove('play'); aimCards(); void el.offsetWidth; el.classList.add('play'); }
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){
     b.addEventListener('click', function(){ go(b.getAttribute('data-go')); });
   });
@@ -431,28 +424,52 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   var STAFF=[{n:'김부찌',w:12000},{n:'이대학',w:11500},{n:'박찌개',w:13000}];
   var who=null, ph=[0,0,0], inAts=['','',''];   /* 직원마다 따로: 0 출근 전, 1 근무 중, 2 퇴근 완료 */
   function hhmm(d){ return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes(); }
+  function nowHM(){ return hhmm(new Date()); }
+  function tickClock(){ var el=$('kTime'); if(el) el.textContent=nowHM(); }
+  tickClock(); setInterval(tickClock, 5000);
+  /* 말소리: 기기에 한국어 음성이 있으면 읽어 주고, 없으면 화면 글자만 */
+  function say(text){
+    try{
+      if(!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=1; u.pitch=1.05;
+      var vs=speechSynthesis.getVoices()||[], v=null;
+      for(var k=0;k<vs.length;k++){ if(/^ko/i.test(vs[k].lang)){ v=vs[k]; break; } }
+      if(v) u.voice=v;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
+  function announce(text){ var s=$('said'); s.textContent=text; s.hidden=false; say(text); }
+  var outAts=['','',''];
   function renderNames(){
     $('names').innerHTML='';
     STAFF.forEach(function(s,i){
-      var b=document.createElement('button'); b.type='button'; b.className='name';
-      var st='출근 전';
-      if(ph[i]===1){ b.classList.add('in'); st='근무 중 · '+inAts[i]+' 출근'; }
-      if(ph[i]===2){ b.classList.add('outd'); st = who===i ? '퇴근 완료 · 보는 중' : '퇴근 완료 · 눌러서 보기'; }
-      b.innerHTML=s.n+'<small>'+st+'</small>';
+      var c=document.createElement('div'); c.className='kcard';
+      var st='아직 안 찍음', cls='', btn='출근', bc='in';
+      if(ph[i]===1){ st='출근 '+inAts[i]+' · 근무 중'; cls=' on'; btn='퇴근'; bc='out'; }
+      if(ph[i]===2){ st='출근 '+inAts[i]+' · 퇴근 '+outAts[i]; cls=' done'; btn = who===i ? '이번 주 주급 보는 중' : '이번 주 주급 보기'; bc='pay'; }
+      c.innerHTML='<div class="nm">'+s.n+'</div><div class="sh">근무 11:00~16:00</div><div class="st'+cls+'">'+st+'</div>';
+      var b=document.createElement('button'); b.type='button'; b.className='kbtn '+bc; b.textContent=btn;
+      b.setAttribute('aria-label', s.n+' '+btn);
       b.addEventListener('click', function(){ tapName(i); });
-      $('names').appendChild(b);
+      c.appendChild(b); $('names').appendChild(c);
     });
   }
   function tapName(i){
-    if(ph[i]===0){ ph[i]=1; inAts[i]=hhmm(new Date());
-      $('workGuide').textContent=STAFF[i].n+'님 '+inAts[i]+' 출근이 찍혔습니다. 이름을 한 번 더 눌러 퇴근을 찍어보세요.'; }
-    else if(ph[i]===1){ ph[i]=2; who=i; showWeek(true); }
+    var n=STAFF[i].n;
+    if(ph[i]===0){ ph[i]=1; inAts[i]=nowHM();
+      announce(n+'님, 안녕하세요. 출근했습니다.');
+      $('workGuide').textContent=n+'님 '+inAts[i]+' 출근이 찍혔습니다. 이번에는 퇴근 버튼을 눌러보세요.'; }
+    else if(ph[i]===1){ ph[i]=2; outAts[i]=nowHM(); who=i;
+      announce(n+'님, 수고하셨습니다. 퇴근했습니다.');
+      showWeek(true); }
     else { who=i; showWeek(false); }
     renderNames();
   }
   function showWeek(justOut){
     var s=STAFF[who];
-    $('workGuide').textContent = justOut ? s.n+'님 퇴근이 찍혔습니다. 이번 주 기록이 모였습니다.' : s.n+'님의 이번 주 기록입니다.';
+    $('workGuide').textContent = justOut ? s.n+'님 퇴근이 찍혔습니다. 아래에 이번 주 기록이 모였습니다.' : s.n+'님의 이번 주 기록입니다.';
     $('payBox').hidden=true; $('smsBox').hidden=true; $('copyMsg').textContent='';
     $('workNote').textContent='체험이라 오늘은 11시부터 4시까지 일한 것으로 넣었습니다. 매장에서는 실제 출근·퇴근 시각으로 계산됩니다.';
     $('weekTitle').textContent=s.n+'님 이번 주 근무';
@@ -518,15 +535,14 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     try{ navigator.clipboard.writeText(t).then(ok, manual); }catch(e){ manual(); }
   });
   function resetWork(){
-    who=null; ph=[0,0,0]; inAts=['','',''];
-    $('workGuide').textContent='오늘은 12월 2일 수요일입니다. 직원 이름을 눌러 출근을 찍어보세요.';
+    who=null; ph=[0,0,0]; inAts=['','','']; outAts=['','','']; $('said').hidden=true;
+    $('workGuide').textContent='자기 이름의 출근 버튼을 눌러보세요.';
     $('workNote').textContent='직원 이름과 시급은 모두 가상입니다. 월~금 11시부터 4시까지 일하는 직원이고, 월·화 기록은 미리 넣어두었습니다.';
     $('weekBox').hidden=true; $('payBox').hidden=true; $('smsBox').hidden=true; $('copyMsg').textContent='';
     renderNames();
   }
   resetWork();
 
-  replay();
 })();
 </script>
 </body>
