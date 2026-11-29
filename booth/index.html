@@ -273,14 +273,14 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     <p class="desc" id="workGuide">자기 이름의 출근 버튼을 눌러보세요.</p>
     <p class="said" id="said" role="status" hidden></p>
     <div class="names" id="names"></div>
-    <p class="note" id="workNote">직원 이름과 시급은 모두 가상입니다. 월~금 11시부터 4시까지 일하는 직원이고, 월·화 기록은 미리 넣어두었습니다.</p>
+    <p class="note" id="workNote">직원 이름과 시급은 모두 가상입니다. 월~금 11시부터 4시까지 일하는 직원이고, 앞선 4일 기록은 미리 넣어두었습니다.</p>
 
     <div id="weekBox" hidden>
       <h3 id="weekTitle"></h3>
       <table class="week">
         <thead><tr><th>요일</th><th>출근~퇴근</th><th>근무</th></tr></thead>
         <tbody id="weekRows"></tbody>
-        <tfoot><tr><td colspan="2">이번 주 합계</td><td id="weekSum"></td></tr></tfoot>
+        <tfoot><tr><td colspan="2">한 주 합계</td><td id="weekSum"></td></tr></tfoot>
       </table>
       <button class="go" id="payBtn" type="button" style="margin-top:14px">주급 계산하기</button>
     </div>
@@ -448,7 +448,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
       var c=document.createElement('div'); c.className='kcard';
       var st='아직 안 찍음', cls='', btn='출근', bc='in';
       if(ph[i]===1){ st='출근 '+inAts[i]+' · 근무 중'; cls=' on'; btn='퇴근'; bc='out'; }
-      if(ph[i]===2){ st='출근 '+inAts[i]+' · 퇴근 '+outAts[i]; cls=' done'; btn = who===i ? '이번 주 주급 보는 중' : '이번 주 주급 보기'; bc='pay'; }
+      if(ph[i]===2){ st='출근 '+inAts[i]+' · 퇴근 '+outAts[i]; cls=' done'; btn = who===i ? '주급 보는 중' : '주급 보기'; bc='pay'; }
       c.innerHTML='<div class="nm">'+s.n+'</div><div class="sh">근무 11:00~16:00</div><div class="st'+cls+'">'+st+'</div>';
       var b=document.createElement('button'); b.type='button'; b.className='kbtn '+bc; b.textContent=btn;
       b.setAttribute('aria-label', s.n+' '+btn);
@@ -469,16 +469,16 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   }
   function showWeek(justOut){
     var s=STAFF[who];
-    $('workGuide').textContent = justOut ? s.n+'님 퇴근이 찍혔습니다. 아래에 이번 주 기록이 모였습니다.' : s.n+'님의 이번 주 기록입니다.';
+    $('workGuide').textContent = justOut ? s.n+'님 퇴근이 찍혔습니다. 아래에 최근 한 주 기록이 모였습니다.' : s.n+'님의 최근 한 주 기록입니다.';
     $('payBox').hidden=true; $('smsBox').hidden=true; $('copyMsg').textContent='';
     $('workNote').textContent='체험이라 오늘은 11시부터 4시까지 일한 것으로 넣었습니다. 매장에서는 실제 출근·퇴근 시각으로 계산됩니다.';
-    $('weekTitle').textContent=s.n+'님 이번 주 근무';
-    var rows='<tr><td>11/30 월</td><td>11:00~16:00</td><td>4.5시간</td></tr>'+
+    $('weekTitle').textContent=s.n+'님 최근 한 주 근무';
+    var rows='<tr><td>11/26 목</td><td>11:00~16:00</td><td>4.5시간</td></tr>'+
+      '<tr><td>11/27 금</td><td>11:00~16:00</td><td>4.5시간</td></tr>'+
+      '<tr><td>11/30 월</td><td>11:00~16:00</td><td>4.5시간</td></tr>'+
       '<tr><td>12/1 화</td><td>11:00~16:00</td><td>4.5시간</td></tr>'+
-      '<tr class="today"><td>12/2 수</td><td>방금 찍은 기록</td><td>4.5시간</td></tr>'+
-      '<tr><td>12/3 목</td><td>근무 예정 11:00~16:00</td><td>4.5시간</td></tr>'+
-      '<tr><td>12/4 금</td><td>근무 예정 11:00~16:00</td><td>4.5시간</td></tr>';
-    $('weekRows').innerHTML=rows; $('weekSum').textContent='22.5시간 (예정 포함)';
+      '<tr class="today"><td>12/2 수</td><td>방금 찍은 기록</td><td>4.5시간</td></tr>';
+    $('weekRows').innerHTML=rows; $('weekSum').textContent='22.5시간';
     $('weekBox').hidden=false; $('payBtn').disabled=false;
   }
   function calc(){
@@ -490,7 +490,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     $('payRows').innerHTML=
       '<div><span>근무시간 '+c.hours+'시간 × 시급 '+won(c.s.w)+'</span><span>'+won(c.base)+'</span></div>'+
       '<div><span>주휴시간 '+(c.rest/c.s.w)+'시간 × 시급 '+won(c.s.w)+'</span><span>'+won(c.rest)+'</span></div>'+
-      '<div class="total"><span>이번 주 주급</span><span>'+won(c.net)+'</span></div>';
+      '<div class="total"><span>한 주 주급</span><span>'+won(c.net)+'</span></div>';
     $('payBox').hidden=false; $('payBtn').disabled=true;
     $('payBox').scrollIntoView({block:'nearest'});
   });
@@ -501,13 +501,13 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
       c.s.n+'님, 이번 주도 고생 많으셨어요.\n'+
       '바쁜 점심시간마다 애써주셔서 고맙습니다.\n\n'+
       '[부찌대학] 급여 지급 내역\n'+
-      c.s.n+' 님 · 11/30(월) ~ 12/4(금) 근무분\n\n'+
+      c.s.n+' 님 · 11/26(목) ~ 12/2(수) 근무분\n\n'+
       '■ 근무\n'+
+      '11/26(목) 11:00~16:00 · 4.5h\n'+
+      '11/27(금) 11:00~16:00 · 4.5h\n'+
       '11/30(월) 11:00~16:00 · 4.5h\n'+
       '12/1(화) 11:00~16:00 · 4.5h\n'+
       '12/2(수) 11:00~16:00 · 4.5h\n'+
-      '12/3(목) 11:00~16:00 · 4.5h\n'+
-      '12/4(금) 11:00~16:00 · 4.5h\n'+
       '근무 5일 · 합계 '+c.hours.toFixed(1)+'시간\n\n'+
       '■ 계산\n'+
       '시급 '+won(c.s.w)+'\n'+
@@ -515,7 +515,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
       '주휴시간 '+rh+'h × '+won(c.s.w)+' = '+won(c.rest)+'\n'+
       '──────────────\n'+
       '지급액 '+won(c.net)+'\n'+
-      '지급일 12/6(일)\n\n'+
+      '지급일 12/2(수)\n\n'+
       '근무시간과 금액 확인하시고 "확인"이라고 답장해 주세요. 다른 점이 있으면 편하게 알려주세요.';
     $('smsBox').hidden=false; $('smsBox').scrollIntoView({block:'nearest'});
   });
@@ -537,7 +537,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   function resetWork(){
     who=null; ph=[0,0,0]; inAts=['','','']; outAts=['','','']; $('said').hidden=true;
     $('workGuide').textContent='자기 이름의 출근 버튼을 눌러보세요.';
-    $('workNote').textContent='직원 이름과 시급은 모두 가상입니다. 월~금 11시부터 4시까지 일하는 직원이고, 월·화 기록은 미리 넣어두었습니다.';
+    $('workNote').textContent='직원 이름과 시급은 모두 가상입니다. 월~금 11시부터 4시까지 일하는 직원이고, 앞선 4일 기록은 미리 넣어두었습니다.';
     $('weekBox').hidden=true; $('payBox').hidden=true; $('smsBox').hidden=true; $('copyMsg').textContent='';
     renderNames();
   }
