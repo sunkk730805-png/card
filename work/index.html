@@ -79,13 +79,21 @@
   .hours .v{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-  .navgrp{display:flex;align-items:center;gap:6px}
+  .navgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
   .navbtn{background:var(--surface);border:1px solid var(--line);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;line-height:1}
   .navbtn:hover{border-color:var(--brand);color:var(--brand)}
   #ymLabel{font-family:var(--serif);font-size:20px;font-weight:700;min-width:8.5em;text-align:center}
-  .todaybtn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:12.5px}
+  .todaybtn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:12.5px;white-space:nowrap}
   .todaybtn:hover{border-color:var(--brand);color:var(--brand)}
   .legend{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;align-items:center}
+  /* 메뉴 판 — 모든 버튼이 같은 크기, 폰에서는 한 줄에 3개 */
+  .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;width:100%}
+  .mbtn{background:var(--surface);border:1px solid var(--line);border-radius:12px;height:76px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;font:inherit;color:inherit}
+  .mbtn:hover{border-color:var(--brand);color:var(--brand)} .mbtn:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .mbtn i{font-style:normal;font-size:20px;line-height:1}
+  .mbtn span{font-size:12.5px;font-weight:500;line-height:1.25;text-align:center;word-break:keep-all}
+  .mbtn.on{background:var(--brand);border-color:var(--brand);color:#fff} .mbtn.on:hover{color:#fff}
+  @media (max-width:420px){ .menu{grid-template-columns:repeat(3,1fr)} }
   .lg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
   .lg i{width:8px;height:8px;border-radius:2px;display:block;font-style:normal}
   .saveflag{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-8px}
@@ -473,14 +481,15 @@
       <span id="ymLabel"></span>
       <button class="navbtn" id="next" aria-label="다음 달">›</button>
       <button class="todaybtn" id="today">오늘</button>
-      <button class="todaybtn" id="kioskBtn" title="이 기기를 매장 출퇴근 단말로 씁니다">📱 단말 모드</button>
-      <button class="todaybtn" id="adminBtn" title="관리자 PIN으로 잠금을 풀면 편성·시급·PIN을 고칠 수 있습니다">🔒 관리자</button>
-      <button class="todaybtn" id="planBtn" title="요일별 기본 편성(근무자·시간)을 고칩니다">📋 편성표 수정</button>
-      <button class="todaybtn" id="leaveBtn" title="한 사람이 여러 날 빠질 때 한 번에 결근으로 등록합니다">🗓 기간 결근 등록</button>
-      <button class="todaybtn" id="printBtn" title="이 달 근무표를 A4 가로 한 장으로 인쇄합니다(매장 게시용)">🖨 근무표 인쇄</button>
-      <button class="todaybtn" id="weekTextBtn" title="다음 주 근무표를 카톡·문자에 붙여넣을 글로 만듭니다">💬 주간 근무표 문구</button>
-      <button class="todaybtn" id="csvBtn" title="이 달 출퇴근 기록과 급여 정산을 엑셀로 열 수 있는 파일로 내려받습니다(세무사·노무사 전달용)">⬇ 이 달 기록 내려받기</button>
-      <button class="todaybtn" id="weekStartBtn" title="달력의 첫 요일을 바꿉니다. 주급 계산(월~일)은 그대로입니다"></button>
+    </div>
+    <div class="menu" id="menu">
+      <button class="mbtn" id="kioskBtn" title="이 기기를 매장 출퇴근 단말로 씁니다"><i>📱</i><span>단말 모드</span></button>
+      <button class="mbtn" id="adminBtn" title="관리자 PIN으로 잠금을 풀면 편성·시급·PIN을 고칠 수 있습니다"><i>🔒</i><span>관리자</span></button>
+      <button class="mbtn" id="planBtn" title="요일별 기본 편성(근무자·시간)을 고칩니다"><i>📋</i><span>편성표 수정</span></button>
+      <button class="mbtn" id="leaveBtn" title="한 사람이 여러 날 빠질 때 한 번에 결근으로 등록합니다"><i>🗓</i><span>기간 결근 등록</span></button>
+      <button class="mbtn" id="printBtn" title="이 달 근무표를 A4 가로 한 장으로 인쇄합니다(매장 게시용)"><i>🖨</i><span>근무표 인쇄</span></button>
+      <button class="mbtn" id="weekTextBtn" title="다음 주 근무표를 카톡·문자에 붙여넣을 글로 만듭니다"><i>💬</i><span>주간 근무표 문구</span></button>
+      <button class="mbtn" id="csvBtn" title="이 달 출퇴근 기록과 급여 정산을 엑셀로 열 수 있는 파일로 내려받습니다(세무사·노무사 전달용)"><i>⬇</i><span>이 달 기록 받기</span></button>
     </div>
     <div class="legend" id="legend"></div>
   </div>
@@ -866,7 +875,7 @@
     adminMode=on;
     try{ if(on) localStorage.setItem('att2demo:admin','1'); else localStorage.removeItem('att2demo:admin'); }catch(e){}
     document.body.classList.toggle('locked',!on);
-    var b=$('adminBtn'); if(b) b.textContent=on?'🔓 관리자 모드 · 잠그기':'🔒 관리자';
+    var b=$('adminBtn'); if(b){ b.innerHTML=on?'<i>🔓</i><span>관리자 잠그기</span>':'<i>🔒</i><span>관리자</span>'; b.classList.toggle('on',!!on); }
     if($('poBody')&&$('poBody').children.length) render();
   }
 
@@ -1354,7 +1363,6 @@
       sp.innerHTML=DOWS[d]+(d===0?'<small>지급일</small>':'');
       box.appendChild(sp);
     });
-    $('weekStartBtn').textContent=weekStart==='sun'?'달력: 일요일 시작 → 월요일로':'달력: 월요일 시작 → 일요일로';
   }
   function render(){
     $('ymLabel').textContent=ymY+'년 '+ymM+'월';
@@ -2558,7 +2566,6 @@
     });
   }
   $('printBtn').addEventListener('click',buildPrintSheet);
-  $('weekStartBtn').addEventListener('click',function(){ weekStart=weekStart==='sun'?'mon':'sun'; savePrefs(); render(); });
   $('leaveClose').addEventListener('click',function(){ $('leaveScrim').hidden=true; });
   $('leaveScrim').addEventListener('click',function(e){ if(e.target===$('leaveScrim')) $('leaveScrim').hidden=true; });
   $('leaveSave').addEventListener('click',function(){
@@ -3058,7 +3065,7 @@
     if(pf.dept&&DEPTS[pf.dept]) dept=pf.dept;
     bonusOn=true;   // 주휴수당은 항상 규칙대로 계산 (가정용 스위치 제거)
     ownersOn=false;   // 사업주는 급여 화면에서 다루지 않음
-    if(pf.weekStart==='sun') weekStart='sun';
+    /* 달력은 항상 월요일 시작(월화수목금토일) — 예전에 일요일로 바꿔 둔 기기도 월요일로 */
     D=DEPTS[dept];
     try{ rates=JSON.parse(localStorage.getItem('att2demo:rates')||'{}')||{}; }catch(e){ rates={}; }
     try{ incl=JSON.parse(localStorage.getItem('att2demo:incl')||'{}')||{}; }catch(e){ incl={}; }
