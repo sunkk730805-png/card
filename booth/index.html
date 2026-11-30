@@ -149,6 +149,10 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   @keyframes tear{0%{transform:scale(1)}35%{transform:rotate(-8deg) scale(1.15)}70%{transform:rotate(6deg) scale(1.1)}100%{transform:none}}
   .tab,.go{transition:background .15s}
   .logo,.win img{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 80%}
+  .talk.pop .bubble{animation:bpop .45s cubic-bezier(.2,1.6,.4,1)}
+  .talk.pop img{animation:bhop .5s ease-out}
+  @keyframes bpop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes bhop{0%{transform:translateY(0)}40%{transform:translateY(-12px)}100%{transform:none}}
   @keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-8px)}}
 }
 .peek{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;font-size:13px;text-align:center}
@@ -170,7 +174,12 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
 .kclock{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .kclock b{font-size:clamp(40px,9vw,56px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .kclock span{color:var(--muted);font-size:16px}
-.said{background:var(--burgundy);color:#fff;border-radius:14px;padding:14px 18px;font-size:20px;font-weight:700;text-align:center}
+.talk{display:flex;align-items:flex-end;gap:14px}
+.talk img{width:72px;height:72px;object-fit:contain;flex:none}
+.bubble{position:relative;background:var(--yellow);border:3px solid var(--ink);border-radius:20px;padding:12px 18px;flex:1;min-width:0}
+.bubble::before{content:"";position:absolute;left:-13px;bottom:16px;width:20px;height:20px;background:var(--yellow);border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);border-radius:0 0 0 4px}
+.bubble b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(20px,5vw,26px);line-height:1.25;position:relative}
+.bubble span{display:block;font-size:14.5px;color:#5A4A12;margin-top:2px;position:relative}
 .names{display:grid;grid-template-columns:1fr;gap:12px}
 .kcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
 .kcard .nm{font-size:24px;font-weight:700;line-height:1.2}
@@ -213,7 +222,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   <header class="head">
     <img class="logo" src="logo-color.png" alt="부찌대학 로고">
     <div>
-      <span class="badge">부찌대학 부스</span>
+      <span class="badge">부찌대학 체험</span>
       <h1><span class="w" style="--i:0">AI</span> <span class="w" style="--i:1">장사</span> <span class="w" style="--i:2">도구</span> <span class="w" style="--i:3">체험</span></h1>
       <p class="who">소문난의정부부대찌개 고대본점 <span>이범례</span></p>
       <p class="lead">매장에서 매일 쓰는 도구를 그대로 가져왔습니다.</p>
@@ -253,7 +262,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     <p class="slogan">남겨주신 리뷰, 행운으로 돌려드려요</p>
     <p class="desc">매장에서는 리뷰 써주신 손님이 뜯습니다. 오늘은 사장님들이 마음에 드는 칸 하나를 눌러보세요.</p>
     <div class="prizes" id="prizeList"></div>
-    <p class="note" id="demoNote" hidden>체험용 뽑기판입니다. 마음껏 뜯어보세요. 실제 선물이 걸린 뽑기는 부스 노트북에서 합니다.</p>
+    <p class="note" id="demoNote" hidden>체험용 뽑기판입니다. 마음껏 뜯어보세요.</p>
     <p class="status" id="boardStatus"></p>
     <div class="board" id="board" aria-label="뽑기판 50칸"></div>
     <p class="note"><b style="color:var(--burgundy)">카톡 채널 친구가 되어 주셔서 감사합니다.</b> 채널을 추가해 주시면 웰컴 선물로 매장 방문 시 음료수를 드립니다. 당첨 선물도 당첨 화면의 QR로 채널에 들어오시면 보내드립니다.</p>
@@ -271,7 +280,10 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     <div class="manual"><b>출근부 안내</b>휴게시간은 30분입니다. 꼭 챙겨서 쉬어 주세요. 바빠서 한 번에 못 쉬었다면 10분씩 나누어서라도 30분은 꼭 가져 주세요. 근무시간은 휴게 30분을 뺀 시간으로 계산합니다.</div>
     <div class="kclock"><b id="kTime">00:00</b><span>12월 2일 (수) · 부찌대학 체험 매장</span></div>
     <p class="desc" id="workGuide">자기 이름의 출근 버튼을 눌러보세요.</p>
-    <p class="said" id="said" role="status" hidden></p>
+    <div class="talk" id="said" role="status" hidden>
+      <img src="logo-color.png" alt="">
+      <div class="bubble"><b id="saidMain"></b><span id="saidSub"></span></div>
+    </div>
     <div class="names" id="names"></div>
     <p class="note" id="workNote">직원 이름과 시급은 모두 가상입니다. 월~금 11시부터 4시까지 일하는 직원이고, 앞선 4일 기록은 미리 넣어두었습니다.</p>
 
@@ -403,7 +415,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
       state.opened[i]=1; saveBoard(); renderBoard();
       var p=PRIZES[state.layout[i]];
       $('wRank').textContent = isBooth ? p.label : '체험 · '+p.label; $('wItem').textContent=p.item;
-      $('wHow').textContent = isBooth ? p.how : '지금은 체험 화면이에요. 실제 선물 뽑기는 부스 노트북에서 해보세요.';
+      $('wHow').textContent = isBooth ? p.how : '체험용 뽑기판이에요. 매장에서는 이 화면에서 선물을 받아 가십니다.';
       $('overlay').hidden=false; $('wClose').focus();
     }, wait);
   }
@@ -430,6 +442,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   /* 말소리: 기기에 한국어 음성이 있으면 읽어 주고, 없으면 화면 글자만 */
   function say(text){
     try{
+      if(!isBooth) return;   /* 말소리는 발표하는 기기에서만 */
       if(!('speechSynthesis' in window)) return;
       speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=1; u.pitch=1.05;
@@ -440,7 +453,16 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     }catch(e){}
   }
   try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
-  function announce(text){ var s=$('said'); s.textContent=text; s.hidden=false; say(text); }
+  var HI=['안녕하세요, {n} 씨!','어서 오세요, {n} 씨!','{n} 씨, 오늘도 잘 부탁해요!'];
+  var BYE=['고생하셨습니다, {n} 씨!','{n} 씨, 고생하셨어요!','수고 많으셨어요, {n} 씨!'];
+  var talkN=0;
+  function announce(kind,name,time){
+    var list = kind==='in'?HI:BYE, main=list[talkN++%list.length].replace('{n}',name);
+    var sub = kind==='in' ? time+' 출근이 찍혔습니다' : time+' 퇴근이 찍혔습니다';
+    $('saidMain').textContent=main; $('saidSub').textContent=sub;
+    var s=$('said'); s.hidden=false; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
+    say(main);
+  }
   var outAts=['','',''];
   function renderNames(){
     $('names').innerHTML='';
@@ -459,10 +481,10 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   function tapName(i){
     var n=STAFF[i].n;
     if(ph[i]===0){ ph[i]=1; inAts[i]=nowHM();
-      announce(n+'님, 안녕하세요. 출근했습니다.');
+      announce('in',n,inAts[i]);
       $('workGuide').textContent=n+'님 '+inAts[i]+' 출근이 찍혔습니다. 이번에는 퇴근 버튼을 눌러보세요.'; }
     else if(ph[i]===1){ ph[i]=2; outAts[i]=nowHM(); who=i;
-      announce(n+'님, 수고하셨습니다. 퇴근했습니다.');
+      announce('out',n,outAts[i]);
       showWeek(true); }
     else { who=i; showWeek(false); }
     renderNames();
