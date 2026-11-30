@@ -134,9 +134,12 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
 .prizes{display:grid;grid-template-columns:1fr;gap:6px;font-size:16px}
 .prizes div{background:var(--paper);border-radius:10px;padding:8px 10px;display:flex;gap:8px}
 .prizes b{color:var(--burgundy);flex:none}
-.prizes .out{opacity:.45;text-decoration:line-through}
+.prizes span{flex:1;min-width:0}
+.prizes i{font-style:normal;flex:none;font-size:13.5px;color:#7A6A55;align-self:center}
+.prizes .out{opacity:.45}
+.prizes .out span{text-decoration:line-through}
 .status{font-weight:700}
-.board{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:12px;background:#FFFBEA;border-radius:14px;border:4px solid var(--edge)}
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:8px;background:#FFFBEA;border-radius:14px;border:4px solid var(--edge)}
 .tile{aspect-ratio:1;border:0;border-radius:4px;background:var(--yellow);position:relative;padding:0;box-shadow:inset 0 0 0 2px #FFEB85,0 2px 0 #D4A90A}
 .tile::after{content:"";position:absolute;inset:22%;border-radius:50%;background:repeating-linear-gradient(135deg,#fff 0 14%,var(--burgundy) 14% 28%);box-shadow:0 0 0 3px var(--burgundy)}
 .tile::before{content:"";position:absolute;top:36%;bottom:36%;left:8%;right:8%;background:var(--burgundy);border-radius:40%;clip-path:polygon(0 0,22% 50%,0 100%,100% 100%,78% 50%,100% 0)}
@@ -165,6 +168,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
 .win img{width:110px;height:110px;object-fit:contain}
 .win .rank{font-family:var(--display);font-size:40px;line-height:1;color:var(--burgundy)}
 .win .item{font-size:20px;font-weight:700}
+.win .trial{margin:0;font-size:13.5px;color:#7A6A55;background:var(--paper);border-radius:99px;padding:4px 12px}
 .kk{background:#FAE100;color:#3C1E1E;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;text-align:left;font-size:15px;width:100%}
 .kk .qr{width:112px;height:112px;border-color:#3C1E1E}
 
@@ -236,7 +240,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
       <p class="desc">남겨주신 리뷰, 행운으로 돌려드려요. 한 칸 골라 뜯어보세요.</p>
       <div class="preview"><ol class="flow"><li>손님이 리뷰를 남깁니다</li><li>뽑기판에서 한 칸을 뜯습니다</li><li>카톡 채널로 선물을 받습니다</li></ol></div>
       <button class="go" type="button" data-go="p-draw">뽑기판 열기</button>
-      <p class="foot">꽝 없는 50칸 뽑기판</p>
+      <p class="foot">꽝 없는 100칸 뽑기판</p>
     </article>
     <article class="cardbox">
       <div class="num"><b>02</b>매일 사용</div>
@@ -260,12 +264,12 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     <button class="back" type="button" data-go="home">처음 화면으로</button>
     <h2>추억의 뽑기</h2>
     <p class="slogan">남겨주신 리뷰, 행운으로 돌려드려요</p>
-    <p class="desc">매장에서는 리뷰 써주신 손님이 뜯습니다. 오늘은 사장님들이 마음에 드는 칸 하나를 눌러보세요.</p>
+    <p class="desc">저희 매장에서 쓰는 뽑기판 그대로입니다. 마음에 드는 칸을 눌러 뜯어보세요. 한 번 뜯은 칸은 뜯긴 채로 남습니다.</p>
     <div class="prizes" id="prizeList"></div>
-    <p class="note" id="demoNote" hidden>체험용 뽑기판입니다. 마음껏 뜯어보세요.</p>
+    <p class="note" id="demoNote">체험판이라 실제 선물 지급은 없습니다. 재미로 마음껏 뜯어보세요.</p>
     <p class="status" id="boardStatus"></p>
-    <div class="board" id="board" aria-label="뽑기판 50칸"></div>
-    <p class="note"><b style="color:var(--burgundy)">카톡 채널 친구가 되어 주셔서 감사합니다.</b> 채널을 추가해 주시면 웰컴 선물로 매장 방문 시 음료수를 드립니다. 당첨 선물도 당첨 화면의 QR로 채널에 들어오시면 보내드립니다.</p>
+    <div class="board" id="board" aria-label="뽑기판 100칸"></div>
+    <p class="note"><b style="color:var(--burgundy)">카톡 채널 친구가 되어 주셔서 감사합니다.</b> 채널을 추가해 주시면 웰컴 선물로 매장 방문 시 음료수를 드립니다. 매장에서는 당첨 선물도 이 채널로 보내드립니다.</p>
     <div class="adminline">
       <label for="pin">관리자 비밀번호</label>
       <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="비밀번호">
@@ -336,9 +340,10 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     <img src="logo-color.png" alt="">
     <div class="rank" id="wRank"></div>
     <div class="item" id="wItem"></div>
+    <p class="trial">체험판 · 실제 지급은 없습니다</p>
     <div class="kk">
       <svg class="qr" viewBox="0 0 33 33" role="img" aria-label="카카오톡 채널 추가 QR 코드" shape-rendering="crispEdges"><path fill="#1B1612" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM29 18h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM24 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM16 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM29 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1z"/></svg>
-      <div><b>카카오톡 채널을 추가해 주세요</b><br><span id="wHow"></span><br>친구가 되어 주시면 웰컴 선물로 매장 방문 시 음료수도 드립니다.</div>
+      <div><b>매장에서는 이렇게 받아 가세요</b><br>카카오톡 채널을 추가하고, <span id="wHow"></span></div>
     </div>
     <button class="go" id="wClose" type="button">확인</button>
   </div>
@@ -356,14 +361,16 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     b.addEventListener('click', function(){ go(b.getAttribute('data-go')); });
   });
 
-  /* ---------- 뽑기판 50칸: 1·2·3등 각 1칸, 나머지 47칸 할인권 ---------- */
-  var N=50, KEY='bzbooth_board_v2';
+  /* ---------- 뽑기판 100칸: 매장과 같은 1~5등 (1·2·3·24·70칸) ---------- */
+  var N=100, KEY='bzbooth_board_v3';
   var PRIZES={
-    1:{label:'1등', item:'부대찌개 밀키트 2인분 2개 (5만원 상당)', n:1, how:'1:1 채팅에 "1등"이라고 보내주시면 주소를 받아 택배로 보내드립니다.'},
-    2:{label:'2등', item:'부대찌개 밀키트 1인분 2개 (3만원 상당)', n:2, how:'1:1 채팅에 "2등"이라고 보내주시면 주소를 받아 택배로 보내드립니다.'},
-    3:{label:'3등', item:'밀키트 주문 시 5,000원 할인권', n:47, how:'채널에 들어오시면 할인권을 보내드립니다.'}
+    1:{label:'1등', item:'밀키트 선물세트 전국배송 (5만원 상당)', n:1, how:'1:1 채팅에 "1등"이라고 보내주시면 주소를 받아 택배로 보내드립니다.'},
+    2:{label:'2등', item:'스페셜부대찌개 2인 식사권', n:2, how:'1:1 채팅에 "2등"이라고 보내주시고, 오실 때 대화창을 보여주시면 됩니다.'},
+    3:{label:'3등', item:'제육볶음 200g (12,000원 상당)', n:3, how:'1:1 채팅에 "3등"이라고 보내주시고, 한 달 안에 오실 때 대화창을 보여주시면 됩니다.'},
+    4:{label:'4등', item:'2,000원 할인권', n:24, how:'QR을 찍으면 카톡 쿠폰함에 할인권이 바로 들어옵니다.'},
+    5:{label:'5등', item:'1,000원 할인권', n:70, how:'QR을 찍으면 카톡 쿠폰함에 할인권이 바로 들어옵니다.'}
   };
-  /* 부스 기기 표시: 주소 끝에 #booth 를 붙여 한 번 열면 그 기기는 '실제 당첨' 기기가 된다 (#booth-off 로 해제) */
+  /* 부스 기기 표시: 주소 끝에 #booth 를 붙여 한 번 열면 그 기기에서만 말소리가 난다 (#booth-off 로 해제) */
   var isBooth=false;
   try{
     if(location.hash==='#booth') localStorage.setItem('bz_booth','1');
@@ -386,7 +393,7 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     try{ var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }catch(e){ return Math.floor(Math.random()*n); }
   }
   function makeBoard(){
-    var a=[1,2,2]; while(a.length<N) a.push(3);
+    var a=[]; [1,2,3,4,5].forEach(function(r){ for(var k=0;k<PRIZES[r].n;k++) a.push(r); });
     for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; }
     return {layout:a, opened:{}};
   }
@@ -398,13 +405,12 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
       else { t.setAttribute('aria-label',(i+1)+'번 칸'); t.addEventListener('click', function(){ tear(i,t); }); }
       b.appendChild(t);
     });
-    var leftN=0, out={1:0,2:0,3:0};
+    var leftN=0, out={1:0,2:0,3:0,4:0,5:0};
     state.layout.forEach(function(r,i){ if(state.opened[i]){ out[r]++; } else leftN++; });
-    $('boardStatus').textContent = leftN>0 ? '남은 칸 '+leftN+'개' : '50칸이 모두 뜯겼습니다.';
-    $('prizeList').innerHTML=[1,2,3].map(function(r){
-      var p=PRIZES[r], gone = r<3 && out[r]>=p.n;
-      var cnt = r===3 ? ' · 47명' : (r===2 ? ' · 2명'+(out[2]===1?' (1명 남음)':'') : ' · 1명');
-      return '<div class="'+(gone?'out':'')+'"><b>'+p.label+'</b><span>'+p.item+cnt+(gone?' (나갔어요)':'')+'</span></div>';
+    $('boardStatus').textContent = leftN>0 ? '남은 칸 '+leftN+'개' : '100칸이 모두 뜯겼습니다. 아래에서 새로 깔 수 있어요.';
+    $('prizeList').innerHTML=[1,2,3,4,5].map(function(r){
+      var p=PRIZES[r], left=p.n-out[r], gone = left<=0;
+      return '<div class="'+(gone?'out':'')+'"><b>'+p.label+'</b><span>'+p.item+'</span><i>'+(gone?'모두 나갔어요':left+'칸 남음')+'</i></div>';
     }).join('');
   }
   function tear(i,t){
@@ -414,8 +420,8 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
     setTimeout(function(){
       state.opened[i]=1; saveBoard(); renderBoard();
       var p=PRIZES[state.layout[i]];
-      $('wRank').textContent = isBooth ? p.label : '체험 · '+p.label; $('wItem').textContent=p.item;
-      $('wHow').textContent = isBooth ? p.how : '체험용 뽑기판이에요. 매장에서는 이 화면에서 선물을 받아 가십니다.';
+      $('wRank').textContent = p.label; $('wItem').textContent=p.item;
+      $('wHow').textContent = p.how;
       $('overlay').hidden=false; $('wClose').focus();
     }, wait);
   }
@@ -423,12 +429,11 @@ a.go{display:block;text-align:center;text-decoration:none;color:var(--ink)}
   $('pinBtn').addEventListener('click', function(){
     if($('pin').value==='1234'){
       $('pin').value=''; state=makeBoard(); saveBoard(); renderBoard();
-      $('pinMsg').textContent='50칸을 새로 깔았습니다.';
+      $('pinMsg').textContent='100칸을 새로 깔았습니다.';
     } else { $('pin').value=''; $('pinMsg').textContent='비밀번호가 맞지 않습니다.'; }
   });
   /* 사장님용: 주소 끝에 #newboard 를 붙여 열어도 뽑기판을 새로 깝니다 */
   var fresh=false; try{ fresh = location.hash==='#newboard'; }catch(e){}
-  $('demoNote').hidden = isBooth;
   state = fresh ? null : loadBoard(); if(!state){ state=makeBoard(); saveBoard(); }
   renderBoard();
 
