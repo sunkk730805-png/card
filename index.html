@@ -51,7 +51,12 @@
   }
   .save.call{margin-top:10px; background:var(--brand); color:#fff; font-weight:700; letter-spacing:.02em}
   .save{position:relative}
-  .save:not(.call){animation:press 3.2s ease-in-out infinite}
+  .save.send{margin-top:10px; width:100%; background:#fff; color:var(--brand); border:2px solid var(--brand); font-family:inherit; font-weight:700; cursor:pointer; animation:none}
+  .sendbox{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+  .sendbox[hidden]{display:none}
+  .pick{display:grid; place-items:center; height:50px; border-radius:16px; background:var(--sand); border:1px solid var(--line); font:inherit; font-size:15.5px; font-weight:700; color:inherit; cursor:pointer}
+  .sendbox p{grid-column:1/-1; text-align:center; font-size:13.5px; color:var(--muted); min-height:1.2em}
+  .save:not(.call):not(.send){animation:press 3.2s ease-in-out infinite}
   .tap{position:absolute; right:22px; bottom:-14px; width:34px !important; height:34px !important;
     color:#2A1512; fill:#fff; filter:drop-shadow(0 2px 2px rgba(74,31,28,.25));
     animation:tap 3.2s ease-in-out infinite; pointer-events:none}
@@ -128,6 +133,16 @@
     010-9151-2718
   </a>
 
+  <button class="save send" id="sendBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+    명함 보내기
+  </button>
+  <div class="sendbox" id="sendBox" hidden>
+    <a class="pick" id="smsLink" href="#">문자로 보내기</a>
+    <button class="pick" id="copyBtn" type="button">주소 복사</button>
+    <p id="sendMsg" role="status"></p>
+  </div>
+
   <img class="logo" src="logo-color.png" alt="부찌대학 로고">
 
   <section class="store" style="margin-top:26px">
@@ -181,5 +196,27 @@
 
   <footer>부찌대학 · 소문난의정부부대찌개 고대본점</footer>
 </main>
+<script>
+(function(){
+  var URL_='http://card.buzzi.kr';
+  var TEXT='부찌대학 대표 이범례 명함입니다. 누르시면 연락처 저장도 바로 됩니다.';
+  var btn=document.getElementById('sendBtn'), box=document.getElementById('sendBox'), msg=document.getElementById('sendMsg');
+  document.getElementById('smsLink').href='sms:'+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(TEXT+'\n'+URL_);
+  btn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:'이범례 · 부찌대학 대표', text:TEXT, url:URL_}).catch(function(e){ if(e && e.name!=='AbortError') box.hidden=false; });
+    } else { box.hidden=!box.hidden; }
+  });
+  function done(ok){ msg.textContent = ok ? '주소를 복사했습니다. 카톡 대화창에 붙여 넣으세요.' : '복사가 안 되면 이 주소를 보내주세요: '+URL_; }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(URL_).then(function(){done(true)}, old); } else old();
+  });
+  function old(){
+    var t=document.createElement('textarea'); t.value=URL_; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0,99);
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(t); done(ok);
+  }
+})();
+</script>
 </body>
 </html>
