@@ -198,7 +198,7 @@
 </main>
 <script>
 (function(){
-  var URL_='http://card.buzzi.kr';
+  var URL_='https://card.buzzi.kr';
   var TEXT='부찌대학 대표 이범례 명함입니다. 누르시면 연락처 저장도 바로 됩니다.';
   var btn=document.getElementById('sendBtn'), box=document.getElementById('sendBox'), msg=document.getElementById('sendMsg');
   document.getElementById('smsLink').href='sms:'+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(TEXT+'\n'+URL_);
