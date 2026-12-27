@@ -54,6 +54,8 @@
       var f = x.first || {}, was = (f['in'] || f.out) ? '처음 ' + (f['in'] || '없음') + '~' + (f.out || '없음') : '직접 넣음';
       c.appendChild(el('div', 'small', '고침 · ' + was));
     }
+    var far = []; if (x.in_m !== null && x.in_m !== undefined) far.push('출근 ' + x.in_m + 'm'); if (x.out_m !== null && x.out_m !== undefined) far.push('퇴근 ' + x.out_m + 'm');
+    if (far.length) c.appendChild(el('div', 'small', '매장까지 ' + far.join(', ')));
     if (x.note) c.appendChild(el('div', 'small', x.note));
     r.appendChild(c); return r;
   }
@@ -105,7 +107,7 @@
     }));
     app.appendChild(note);
     var paper = list.filter(function (x) { return x.in_via === 'paper' || x.out_via === 'paper'; }).length;
-    if (paper) app.appendChild(el('p', 'small', '종이 큐알로 찍은 기록이 ' + paper + '건 있어요. 종이는 사진으로도 찍힐 수 있어요.'));
+    if (paper) app.appendChild(el('p', 'small', '종이 큐알로 찍은 기록이 ' + paper + '건 있어요. 매장 근처에서만 찍힌 기록이에요.'));
     app.appendChild(table(list, true, !only));
   }
 
@@ -135,9 +137,14 @@
   function drawQr() {
     data.stores.forEach(function (s) {
       var b = el('div', 'box'); b.appendChild(el('h2', '', s.name)); b.lastChild.style.marginTop = '0';
-      b.appendChild(el('p', 'small', s.allow_paper ? '종이 큐알을 쓰고 있어요. 며칠 써 보는 용도로 좋아요.' : '종이 큐알은 꺼져 있어요. 매장 화면 큐알로만 찍혀요.'));
+      b.appendChild(el('p', 'small', s.allow_paper ? '종이 큐알을 쓰고 있어요.' : '종이 큐알은 꺼져 있어요. 매장 화면 큐알로만 찍혀요.'));
       var bar = el('div', 'bar');
       if (s.allow_paper) {
+        b.appendChild(el('p', s.placed ? 'small' : 'warn', s.placed ? '매장에서 ' + s.radius + 'm 안에서만 찍혀요.' : '매장 위치를 아직 안 정했어요. 매장 안에서 아래 단추를 눌러 주셔야 직원이 찍을 수 있어요.'));
+        var pb = el('div', 'bar');
+        pb.appendChild(ATT.button('plain' + (s.placed ? '' : ' on'), s.placed ? '매장 위치 다시 정하기' : '지금 여기를 매장 위치로 정하기', function (x) { setPlace(s, x); }));
+        if (s.placed) [30, 50, 100].forEach(function (n) { pb.appendChild(ATT.button('plain' + (s.radius === n ? ' on' : ''), n + 'm', function () { call('att_owner_place', { p_store: s.id, p_lat: null, p_lng: null, p_radius: n }).then(load); })); });
+        b.appendChild(pb);
         bar.appendChild(ATT.button('plain on', '종이 큐알 인쇄', function () { print(s); }));
         bar.appendChild(ATT.button('plain', '새 종이로 바꾸기', function () { sure('새 종이 큐알로 바꿀까요?', '지금 붙어 있는 종이는 바로 안 통해요. 새로 인쇄해서 붙여 주세요.', '새 종이로 바꾸기', function () { return call('att_owner_paper', { p_store: s.id, p_allow: true, p_renew: true }); }); }));
         bar.appendChild(ATT.button('plain', '종이 큐알 끄기', function () { sure('종이 큐알을 끌까요?', '매장 화면 큐알이 켜져 있어야 직원이 찍을 수 있어요.', '종이 큐알 끄기', function () { return call('att_owner_paper', { p_store: s.id, p_allow: false, p_renew: false }); }); }));
@@ -157,12 +164,22 @@
     app.appendChild(ATT.button('plain', '사장님 기기 하나 더 등록', function () { code('owner', null, null, '사장님 기기 등록번호', '새 기기에서 ' + BASE.replace(/^https?:\/\//, '') + 'owner/ 를 열고 넣어 주세요. 30분 동안 한 번만 쓸 수 있어요. 직원에게는 주지 마세요.'); }));
   }
 
+  function setPlace(s, b) {
+    var old = b.textContent; b.disabled = true; b.textContent = '위치 확인 중';
+    ATT.locate().then(function (g) {
+      b.disabled = false; b.textContent = old;
+      if (g.err) { sheet('위치를 못 잡았어요', g.err === 'deny' ? '폰 설정에서 이 브라우저의 위치를 허용으로 바꾸고 다시 눌러 주세요.' : '창가나 문 쪽에서 다시 눌러 주세요.', [], null); return; }
+      if (g.acc > 60) { sheet('위치가 대강만 잡혔어요', '오차가 ' + g.acc + 'm쯤 돼요. 창가나 문 쪽에서 다시 눌러 주세요.', [], null); return; }
+      sure('지금 이 자리를 ' + s.name + ' 위치로 정할까요?', '꼭 매장 안에서 눌러 주세요. 지금 잡힌 위치의 오차는 ' + g.acc + 'm쯤이에요.', '여기로 정하기', function () { return call('att_owner_place', { p_store: s.id, p_lat: g.lat, p_lng: g.lng, p_radius: null }); });
+    });
+  }
+
   function print(s) {
     poster.textContent = '';
     poster.appendChild(el('p', 'pstore', s.name)); poster.appendChild(el('h1', '', '출근 · 퇴근'));
     var q = el('div', 'qr'), c = qrcode(0, 'M'); c.addData(BASE + '?q=' + encodeURIComponent(s.paper)); c.make(); q.innerHTML = c.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); poster.appendChild(q);
-    var o = el('ol'); ['폰 카메라로 큐알을 비춰요', '출근이나 퇴근을 눌러요', '시각이 뜨면 다 된 거예요'].forEach(function (x) { o.appendChild(el('li', '', x)); }); poster.appendChild(o);
-    poster.appendChild(el('p', 'foot', '본인 폰으로 본인 것만 찍어 주세요. 깜빡하셨으면 사장님께 말씀해 주세요.'));
+    var o = el('ol'); ['폰 카메라로 큐알을 비춰요', '출근이나 퇴근을 눌러요', '위치를 물으면 허용을 눌러요', '시각이 뜨면 다 된 거예요'].forEach(function (x) { o.appendChild(el('li', '', x)); }); poster.appendChild(o);
+    poster.appendChild(el('p', 'foot', '매장 안에서, 본인 폰으로 본인 것만 찍어 주세요. 깜빡하셨으면 사장님께 말씀해 주세요.'));
     document.body.classList.add('printing'); window.print(); document.body.classList.remove('printing');
   }
 

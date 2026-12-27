@@ -1,5 +1,5 @@
 (function () {
-  var app = document.getElementById('app'), el = ATT.el, qr = null;
+  var app = document.getElementById('app'), el = ATT.el, qr = null, place = null, spot = null;
 
   /* 큐알에 실려 온 글자는 읽고 나서 주소에서 지웁니다. 즐겨찾기로 집에서 찍는 일을 줄이려는 것입니다. */
   var m = /[?&]q=([^&#]+)/.exec(location.search);
@@ -47,13 +47,30 @@
         if (v.code === 'no_device') { register(); return; }
         clear(); app.appendChild(el('p', 'warn', v.msg)); app.appendChild(ATT.button('main', '다시 열기', load)); return;
       }
-      clear(); head(v);
+      clear(); head(v); place = v.place;
       if (v.qr === 'other_store') app.appendChild(el('p', 'warn', v.name + '님은 ' + v.store + ' 직원으로 등록돼 있어요. 이 큐알은 다른 매장 것이에요.'));
       else if (v.qr === 'none') app.appendChild(el('p', 'say', '출근·퇴근을 찍으려면 가게에 있는 큐알을 비춰 주세요.'));
+      else if (place && !place.set) app.appendChild(el('p', 'warn', '매장 위치가 아직 안 정해졌어요. 사장님께 말씀해 주세요.'));
+      else if (place && !v.agreed) { agree(); return; }
       else buttons(v);
       recent(v);
-      app.appendChild(el('p', 'small', '이름과 누른 시각만 남아요. 위치는 보지 않아요.'));
+      app.appendChild(el('p', 'small', '이름, 누른 시각, 매장까지 거리만 남아요. 위치는 누를 때 한 번만 봐요.'));
     });
+  }
+
+  /* 처음 한 번, 위치를 보기 전에 직원 본인이 고릅니다. */
+  function agree() {
+    app.appendChild(el('h2', 'mid', '매장 근처인지 확인해도 될까요?'));
+    var u = el('ul', 'say');
+    ['출근이나 퇴근을 누를 때 한 번만 봐요.', '지금 계신 곳은 폰 안에서만 쓰고, 매장까지 몇 m인지만 남겨요.', '일하는 동안이나 쉬는 날에는 보지 않아요.'].forEach(function (x) { u.appendChild(el('li', '', x)); });
+    app.appendChild(u);
+    var note = el('p', 'warn'); note.setAttribute('role', 'alert');
+    app.appendChild(ATT.button('main', '동의해요', function (b) {
+      b.disabled = true;
+      ATT.rpc('att_agree', { p_token: ATT.get('staff') }).then(function (r) { b.disabled = false; if (r.ok) load(); else note.textContent = r.msg; });
+    }));
+    app.appendChild(note);
+    app.appendChild(el('p', 'small', '동의하지 않으시면 누르지 마시고 사장님께 말씀해 주세요.'));
   }
 
   function buttons(v) {
@@ -71,8 +88,19 @@
 
   function punch(action, sure, b, note) {
     b.disabled = true; note.textContent = '';
-    ATT.rpc('att_punch', { p_token: ATT.get('staff'), p_qr: qr, p_action: action, p_sure: sure }).then(function (r) {
-      b.disabled = false;
+    /* 종이 큐알이면 먼저 거리를 잽니다. "맞아요"를 누를 때는 방금 잰 값을 1분 동안 다시 씁니다. */
+    var old = b.textContent, ready = Promise.resolve({});
+    if (place) {
+      if (spot && Date.now() - spot.at < 60000) ready = Promise.resolve(spot);
+      else { b.textContent = '위치 확인 중'; ready = ATT.locate().then(function (g) { if (g.err) return g; spot = { m: ATT.meters(g, place), acc: g.acc, at: Date.now() }; return spot; }); }
+    }
+    ready.then(function (g) {
+      if (g.err) return { ok: false, code: 'gps', msg: g.err === 'deny' ? '위치가 막혀 있어요. 폰 설정에서 이 브라우저(사파리나 크롬)의 위치를 허용으로 바꾸고, 큐알을 다시 비춰 주세요.' : '위치를 못 잡았어요. 창가나 문 쪽에서 다시 눌러 주세요.' };
+      return ATT.rpc('att_punch', { p_token: ATT.get('staff'), p_qr: qr, p_action: action, p_sure: sure, p_m: place ? g.m : null, p_acc: place ? g.acc : null });
+    }).then(function (r) {
+      b.disabled = false; b.textContent = old;
+      if (r.code === 'far' || r.code === 'rough') spot = null;
+      if (r.code === 'agree' || r.code === 'no_place') { load(); return; }
       if (r.ok) { done(r); return; }
       if (r.code === 'sure') { ask(action, r.msg); return; }
       if (r.code === 'no_device') { register(); return; }

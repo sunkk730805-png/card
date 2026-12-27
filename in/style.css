@@ -11,6 +11,9 @@ button:disabled { opacity:.5; }
 .store { color:var(--wine); font-weight:700; font-size:17px; }
 .big { font-size:30px; line-height:1.3; font-weight:800; }
 .say { font-size:19px; color:var(--sub); }
+.mid { font-size:24px; line-height:1.35; }
+ul.say { padding-left:1.2em; }
+ul.say li + li { margin-top:8px; }
 .small { font-size:16px; color:var(--sub); }
 .warn { font-size:18px; font-weight:700; color:var(--wine); }
 .warn:empty { display:none; }

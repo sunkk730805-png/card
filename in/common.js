@@ -57,6 +57,30 @@ var ATT = {
     var p = iso.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
     return d.toISOString().slice(0, 10);
   };
+  /* 위치 재기. 8초쯤 재어 가장 정확한 값을 씁니다. 결과: {lat,lng,acc} 또는 {err:'deny'|'fail'} */
+  ATT.settle = 8000;
+  ATT.locate = function () {
+    return new Promise(function (ok) {
+      if (!navigator.geolocation) { ok({ err: 'fail' }); return; }
+      var best = null, id = null, ended = false;
+      function end(v) { if (ended) return; ended = true; clearTimeout(t); if (id !== null) navigator.geolocation.clearWatch(id); ok(v); }
+      var t = setTimeout(function () { end(best || { err: 'fail' }); }, 20000);
+      function got(p) {
+        var c = p.coords, first = !best;
+        if (!best || c.accuracy < best.acc) best = { lat: c.latitude, lng: c.longitude, acc: Math.round(c.accuracy) };
+        if (best.acc <= 25) { end(best); return; }
+        if (first) { clearTimeout(t); t = setTimeout(function () { end(best); }, ATT.settle); }
+      }
+      id = navigator.geolocation.watchPosition(got, function (e) { if (e.code === 1) end({ err: 'deny' }); else if (!best) end({ err: 'fail' }); },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 18000 });
+      if (ended) navigator.geolocation.clearWatch(id);
+    });
+  };
+  ATT.meters = function (a, b) {
+    var k = Math.PI / 180, x = Math.sin((b.lat - a.lat) * k / 2), y = Math.sin((b.lng - a.lng) * k / 2);
+    var h = x * x + Math.cos(a.lat * k) * Math.cos(b.lat * k) * y * y;
+    return Math.round(12742000 * Math.asin(Math.min(1, Math.sqrt(h))));
+  };
   /* 등록번호 넣는 화면 (직원 폰, 매장 화면, 사장님 기기가 같이 씀) */
   ATT.registerForm = function (box, o) {
     box.textContent = '';
